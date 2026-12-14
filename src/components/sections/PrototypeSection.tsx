@@ -197,45 +197,45 @@ export function PrototypeSection() {
             </div>
           </div>
         ) : (
-          <div className="mt-8 flex justify-center rounded-[36px] border border-white/75 bg-white/35 px-3 py-8 shadow-[0_24px_64px_-28px_rgba(42,33,28,0.14)] backdrop-blur-[5px] sm:px-8 sm:py-11">
-            {/* Authentic iPhone 18 Pro Max Hardware Frame */}
-            <div className="relative w-full max-w-[336px] sm:max-w-[376px] sm:px-[5px]">
+          <div className="mt-7 flex justify-center rounded-[34px] border border-white/75 bg-white/35 px-3 py-6 shadow-[0_24px_64px_-28px_rgba(42,33,28,0.14)] backdrop-blur-[5px] sm:px-8 sm:py-8">
+            {/* Compact Interactive Hardware Frame */}
+            <div className="relative w-full max-w-[274px] sm:max-w-[298px] sm:px-[4px]">
               {/* Left Titanium Side Buttons: Action + Volume Up + Volume Down */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-[118px] hidden h-7 w-[4px] rounded-l-[3px] bg-gradient-to-b from-[#6F5E52] via-[#3A2F29] to-[#231B17] shadow-xs sm:block"
+                className="pointer-events-none absolute left-0 top-[92px] hidden h-6 w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-[#6F5E52] via-[#3A2F29] to-[#231B17] shadow-xs sm:block"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-[168px] hidden h-12 w-[4px] rounded-l-[3px] bg-gradient-to-b from-[#6F5E52] via-[#3A2F29] to-[#231B17] shadow-xs sm:block"
+                className="pointer-events-none absolute left-0 top-[132px] hidden h-10 w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-[#6F5E52] via-[#3A2F29] to-[#231B17] shadow-xs sm:block"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-[232px] hidden h-12 w-[4px] rounded-l-[3px] bg-gradient-to-b from-[#6F5E52] via-[#3A2F29] to-[#231B17] shadow-xs sm:block"
+                className="pointer-events-none absolute left-0 top-[184px] hidden h-10 w-[3.5px] rounded-l-[3px] bg-gradient-to-b from-[#6F5E52] via-[#3A2F29] to-[#231B17] shadow-xs sm:block"
               />
 
               {/* Right Titanium Side Buttons: Power + Recessed Camera Control */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-0 top-[186px] hidden h-[74px] w-[4px] rounded-r-[3px] bg-gradient-to-b from-[#6F5E52] via-[#3A2F29] to-[#231B17] shadow-xs sm:block"
+                className="pointer-events-none absolute right-0 top-[148px] hidden h-[60px] w-[3.5px] rounded-r-[3px] bg-gradient-to-b from-[#6F5E52] via-[#3A2F29] to-[#231B17] shadow-xs sm:block"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-0 top-[448px] hidden h-12 w-[3.5px] rounded-r-[3px] bg-gradient-to-b from-[#8C7564] via-[#534238] to-[#3A2E27] shadow-xs sm:block"
+                className="pointer-events-none absolute right-0 top-[356px] hidden h-10 w-[3px] rounded-r-[3px] bg-gradient-to-b from-[#8C7564] via-[#534238] to-[#3A2E27] shadow-xs sm:block"
               />
 
               {/* Outer Brushed Titanium Metallic Band */}
-              <div className="rounded-[54px] bg-gradient-to-br from-[#7B685B] via-[#2F251F] to-[#56453A] p-[2.5px] shadow-[0_38px_86px_-22px_rgba(42,33,28,0.48),0_12px_28px_-12px_rgba(42,33,28,0.28)]">
+              <div className="rounded-[44px] bg-gradient-to-br from-[#7B685B] via-[#2F251F] to-[#56453A] p-[2px] shadow-[0_32px_72px_-22px_rgba(42,33,28,0.45),0_10px_24px_-12px_rgba(42,33,28,0.26)]">
                 {/* Matte Dark Titanium Inner Bezel */}
-                <div className="rounded-[51.5px] bg-gradient-to-b from-[#231B17] via-[#130E0C] to-[#1B1411] p-[9px] ring-1 ring-inset ring-white/15">
+                <div className="rounded-[42px] bg-gradient-to-b from-[#231B17] via-[#130E0C] to-[#1B1411] p-[7.5px] ring-1 ring-inset ring-white/15">
                   {/* Display Glass Edge */}
-                  <div className="relative overflow-hidden rounded-[42.5px] bg-[#FDFBF8] ring-1 ring-black/60">
+                  <div className="relative overflow-hidden rounded-[34.5px] bg-[#FDFBF8] ring-1 ring-black/60">
                     {/* Floating Dynamic Island aligned inside the Figma status bar */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-1/2 top-[9px] z-30 flex h-[23px] w-[96px] -translate-x-1/2 items-center justify-end rounded-full bg-[#0C0A09] px-2.5 shadow-[0_2px_6px_rgba(0,0,0,0.28)] ring-1 ring-white/10 sm:h-[25px] sm:w-[104px]"
+                      className="pointer-events-none absolute left-1/2 top-[7px] z-30 flex h-[19px] w-[78px] -translate-x-1/2 items-center justify-end rounded-full bg-[#0C0A09] px-2 shadow-[0_2px_6px_rgba(0,0,0,0.28)] ring-1 ring-white/10 sm:h-[20px] sm:w-[84px]"
                     >
-                      <span className="size-[9px] rounded-full bg-[#1C2330] ring-1 ring-[#3A4A63]/50" />
+                      <span className="size-[7.5px] rounded-full bg-[#1C2330] ring-1 ring-[#3A4A63]/50" />
                     </div>
 
                     {/* True 9:19.5 ProMotion Display Viewport */}
@@ -339,10 +339,10 @@ export function PrototypeSection() {
                       )}
                     </AnimatePresence>
 
-                    {/* Floating iPhone Home Indicator */}
+                    {/* Floating Home Indicator */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute bottom-[6px] left-1/2 z-30 h-[4px] w-[118px] -translate-x-1/2 rounded-full bg-[#1C1613]/75"
+                      className="pointer-events-none absolute bottom-[5px] left-1/2 z-30 h-[3.5px] w-[96px] -translate-x-1/2 rounded-full bg-[#1C1613]/75"
                     />
                   </div>
                 </div>
