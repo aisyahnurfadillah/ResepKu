@@ -406,31 +406,61 @@ export function EmpathizeSection({ onZoomImage }: EmpathizeSectionProps) {
           )}
         </div>
 
-        {/* Key Insights */}
-        <div className="glass-panel rounded-[28px] p-6 sm:p-7">
-          <div className="flex items-center gap-2.5">
-            <ClipboardList className="size-5 text-[#4A372C]" aria-hidden="true" />
-            <h3 className="font-heading text-lg font-bold text-[#2A211C] sm:text-xl">
-              Temuan &amp; Wawasan Utama (Affinity Mapping)
-            </h3>
-          </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {EMPATHIZE_INSIGHTS.map((item, idx) => (
-              <div
-                key={item.title}
-                className="glass-card rounded-2xl p-4 sm:p-5"
-              >
-                <p className="text-xs font-bold uppercase tracking-wide text-[#7C5C49]">
-                  Insight 0{idx + 1}
-                </p>
-                <h4 className="mt-1 font-heading text-base font-bold text-[#2A211C]">
-                  {item.title}
-                </h4>
-                <p className="mt-1 text-sm leading-relaxed text-[#57524C]">
-                  {item.desc}
+        {/* Key Insights (Affinity Mapping) with Layered Warm Coffee Background */}
+        <div className="relative overflow-hidden rounded-[32px] border border-[#5C4537]/50 bg-gradient-to-br from-[#3A2B22] via-[#46342A] to-[#2B201A] p-6 shadow-[0_28px_68px_-28px_rgba(42,33,28,0.45)] sm:p-8">
+          {/* Subtle Affinity Board Dot-Grid Texture */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-35"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(223, 176, 132, 0.34) 1px, transparent 1px)",
+              backgroundSize: "22px 22px",
+            }}
+          />
+          {/* Warm Caramel & Latte Ambient Glows */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 size-72 rounded-full bg-[#DFB084]/20 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-20 -left-16 size-80 rounded-full bg-[#A97C5D]/20 blur-3xl"
+          />
+
+          <div className="relative z-10">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-[#DFB084]/30 bg-[#DFB084]/15 text-[#F2CBA4] backdrop-blur-md">
+                <ClipboardList className="size-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="font-heading text-lg font-bold text-white sm:text-xl">
+                  Temuan &amp; Wawasan Utama (Affinity Mapping)
+                </h3>
+                <p className="mt-0.5 text-xs text-[#DFD1C3] sm:text-sm">
+                  Sintesis pola hambatan dari wawancara 4 responden menjadi 4 fokus solusi utama.
                 </p>
               </div>
-            ))}
+            </div>
+
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {EMPATHIZE_INSIGHTS.map((item, idx) => (
+                <div
+                  key={item.title}
+                  className="group rounded-2xl border border-white/14 bg-white/[0.08] p-4 backdrop-blur-md transition-colors hover:border-[#DFB084]/45 hover:bg-white/[0.12] sm:p-5"
+                >
+                  <span className="inline-flex items-center rounded-full border border-[#DFB084]/30 bg-[#DFB084]/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#F2CBA4]">
+                    Insight 0{idx + 1}
+                  </span>
+                  <h4 className="mt-2.5 font-heading text-base font-bold text-white">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#E8DDD1]">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

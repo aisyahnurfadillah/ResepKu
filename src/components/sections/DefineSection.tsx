@@ -4,11 +4,90 @@ import {
   DEFINE_PRIORITIES,
   PRIORITIZATION_QUADRANTS,
 } from "../../data/portfolio";
+import { CircularCarousel } from "../ui/CircularCarousel";
+import { Threads } from "../ui/Threads";
 
 export function DefineSection() {
+  const matrixCarouselItems = PRIORITIZATION_QUADRANTS.map((quad) => ({
+    id: quad.id,
+    label: quad.label.split(" (")[0],
+    content: (
+      <div className="p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span
+            className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${quad.badgeClass}`}
+          >
+            {quad.label}
+          </span>
+          <span className="text-[11px] font-semibold text-[#7C5C49]">
+            {quad.subtitle}
+          </span>
+        </div>
+
+        <ul className="mt-4 space-y-2">
+          {quad.items.map((idea) => (
+            <li
+              key={idea}
+              className="flex items-start gap-2.5 text-xs leading-relaxed text-[#2A211C] sm:text-[13px]"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#7C5C49]"
+              />
+              <span>{idea}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ),
+  }));
+
+  const priorityCarouselItems = DEFINE_PRIORITIES.map((item, idx) => ({
+    id: `priority-${idx + 1}`,
+    label: `Prioritas 0${idx + 1}`,
+    content: (
+      <div className="p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex rounded-full bg-[#4A372C] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#DFB084]">
+            Prioritas 0{idx + 1}
+          </span>
+          <CheckCircle2 className="size-5 shrink-0 text-[#4A372C]" aria-hidden="true" />
+        </div>
+        <h4 className="mt-3.5 font-heading text-lg font-extrabold text-[#2A211C]">
+          {item.title}
+        </h4>
+        <p className="mt-2 text-sm leading-relaxed text-[#57524C]">
+          {item.desc}
+        </p>
+      </div>
+    ),
+  }));
+
   return (
-    <section id="define" className="px-4 py-12 sm:px-6 sm:py-16">
-      <div className="mx-auto max-w-6xl space-y-6">
+    <section
+      id="define"
+      className="relative overflow-x-clip px-4 py-12 sm:px-6 sm:py-16"
+    >
+      {/* React Bits Threads background adapted for Warm Coffee light canvas */}
+      <Threads
+        color="#6E5241"
+        accentColor="#C99A70"
+        lineCount={56}
+        thickness={1.35}
+        amplitude={1.55}
+        distance={0.44}
+        waves={1.05}
+        speed={0.55}
+        split={0.04}
+        fray={0.48}
+        angle={20}
+        taper={0.82}
+        parting={0.35}
+        opacity={0.5}
+        enableMouseInteraction
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl space-y-6">
         <div className="max-w-2xl">
           <h2 className="font-heading text-3xl font-extrabold text-[#2A211C] sm:text-4xl">
             2. Define
@@ -58,7 +137,7 @@ export function DefineSection() {
           </div>
         </div>
 
-        {/* Ringkas: Matriks Prioritas Ide (Prioritization Matrix) */}
+        {/* Matriks Prioritas Ide (Prioritization Matrix) dengan Circular Carousel */}
         <div className="glass-panel rounded-[28px] p-6 sm:p-7">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
@@ -72,43 +151,17 @@ export function DefineSection() {
             </span>
           </div>
 
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            {PRIORITIZATION_QUADRANTS.map((quad) => (
-              <div
-                key={quad.id}
-                className="glass-card min-w-0 rounded-2xl p-4"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`inline-flex rounded-full px-3 py-0.5 text-xs font-bold ${quad.badgeClass}`}
-                  >
-                    {quad.label}
-                  </span>
-                  <span className="text-[11px] font-medium text-[#6B6058]">
-                    {quad.subtitle}
-                  </span>
-                </div>
-
-                <ul className="mt-3 space-y-1.5">
-                  {quad.items.map((idea) => (
-                    <li
-                      key={idea}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-[#2A211C]"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#7C5C49]"
-                      />
-                      <span>{idea}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mt-5">
+            <CircularCarousel
+              items={matrixCarouselItems}
+              cardMaxWidth={540}
+              stageHeightClass="h-[430px] sm:h-[360px]"
+              ariaLabel="Matriks Prioritas Ide"
+            />
           </div>
         </div>
 
-        {/* Prioritas Masalah / Top Priorities */}
+        {/* Prioritas Solusi Utama (Top Priorities) dengan Circular Carousel */}
         <div className="glass-panel rounded-[28px] p-6 sm:p-7">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="font-heading text-xl font-bold text-[#2A211C]">
@@ -119,23 +172,13 @@ export function DefineSection() {
             </span>
           </div>
 
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {DEFINE_PRIORITIES.map((item) => (
-              <div
-                key={item.title}
-                className="glass-card rounded-2xl p-4 sm:p-5"
-              >
-                <div className="flex items-center gap-2 text-[#4A372C]">
-                  <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
-                  <h4 className="font-heading text-base font-bold text-[#2A211C]">
-                    {item.title}
-                  </h4>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#57524C]">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
+          <div className="mt-5">
+            <CircularCarousel
+              items={priorityCarouselItems}
+              cardMaxWidth={470}
+              stageHeightClass="h-[250px] sm:h-[230px]"
+              ariaLabel="Prioritas Solusi Utama"
+            />
           </div>
         </div>
       </div>
